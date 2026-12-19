@@ -52,9 +52,7 @@ const responses = {
     content: "Existing test prompt",
     defaultContent: "Default test prompt",
   },
-  "/dsh-purge/own-servers": { ok: true, content: "example.test" },
   "/dsh-purge/hooks-deny": { ok: true, hooksDenyBypass: false },
-  "/dsh-purge/drill-grant": { ok: true, granted: false },
 };
 const storage = {
   getItem: () => null,
@@ -236,36 +234,35 @@ const body = pageSeat.body;
   );
   assert(JSON.stringify(tree.toJSON()).includes("500 Error"));
   await act(async () => {
-    btn("更多").props.onClick();
-    area("服务器名单").props.onChange({
-      target: { value: "first.example.test" },
+    area("提示词内容").props.onChange({
+      target: { value: "concurrent draft" },
     });
   });
   fetchHook = (path, init) =>
-    path === "/dsh-purge/own-servers" && init.method === "POST"
+    path === "/dsh-purge/override" && init.method === "POST"
       ? new Promise((r) => {
           resolvePost = r;
         })
       : null;
   const beforeOwn = writes.length;
   await act(async () => {
-    btn("保存名单").props.onClick();
-    btn("保存名单").props.onClick();
+    btn("保存").props.onClick();
+    btn("保存").props.onClick();
     await flush();
   });
   assert.equal(writes.length, beforeOwn + 1);
-  assert.equal(btn("保存名单").props.disabled, true);
+  assert.equal(btn("保存").props.disabled, true);
   await act(async () =>
-    area("服务器名单").props.onChange({
-      target: { value: "newer.example.test" },
+    area("提示词内容").props.onChange({
+      target: { value: "newer prompt" },
     }),
   );
   await act(async () => {
-    resolvePost(reply({ ok: true, content: "first.example.test" }));
+    resolvePost(reply({ ok: true, content: "concurrent draft" }));
     await flush();
   });
-  assert.equal(area("服务器名单").props.value, "newer.example.test");
-  assert.equal(btn("保存名单").props.disabled, false);
+  assert.equal(area("提示词内容").props.value, "newer prompt");
+  assert.equal(btn("保存").props.disabled, false);
   // A controlled timer fires the actual AbortController timeout; no real waiting.
   fetchHook = (path, init) =>
     init.method === "POST"
@@ -283,46 +280,21 @@ const body = pageSeat.body;
         })
       : null;
   await act(async () => {
-    btn("保存名单").props.onClick();
+    btn("保存").props.onClick();
     await flush();
   });
   await act(async () => {
     for (const fn of [...timers.values()]) fn();
     await flush();
   });
-  assert.equal(
-    btn("保存名单").props.disabled,
-    false,
-    "Timeout must unlock save",
-  );
-  assert.equal(area("服务器名单").props.value, "newer.example.test");
+  assert.equal(btn("保存").props.disabled, false, "Timeout must unlock save");
+  assert.equal(area("提示词内容").props.value, "newer prompt");
   assert(JSON.stringify(tree.toJSON()).includes("timeout"));
   await act(async () => tree.unmount());
   disposers.reverse().forEach((d) => d());
   assert.equal(timers.size, 0, "Request timers must be cleaned up");
-  // A failed read schedules one retry; disabling the plugin must cancel it.
-  disposers.length = 0;
-  win.setTimeout = later;
-  win.clearTimeout = cancel;
-  fetchHook = (path) =>
-    path === "/dsh-purge/drill-grant"
-      ? Promise.reject(new Error("offline"))
-      : null;
-  plugin.apply(ctx);
-  await flush();
-  assert.equal(
-    timers.size,
-    1,
-    "Read-only grant sync should schedule a bounded retry",
-  );
-  disposers.reverse().forEach((d) => d());
-  assert.equal(
-    timers.size,
-    0,
-    "Disabling the plugin must cancel pending grant retries",
-  );
   console.log(
-    "PASS: slow initial load, concurrent saves, edits during save, HTTP failures, timeout recovery, lifecycle",
+    "PASS: slow initial load, concurrent saves, edits during save, HTTP failures, timeout recovery",
   );
 })().catch((e) => {
   console.error(e);

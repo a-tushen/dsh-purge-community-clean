@@ -129,8 +129,7 @@ window.testEntries = async () => {
   let editableReads = 0;
   window.fetch = (input, init) => {
     const path = new URL(input, location.href).pathname;
-    if (path.endsWith("/override") || path.endsWith("/own-servers"))
-      editableReads++;
+    if (path.endsWith("/override")) editableReads++;
     if (!path.endsWith("/dsh-purge/status")) return originalFetch(input, init);
     return Promise.resolve(
       Response.json(

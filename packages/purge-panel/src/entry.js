@@ -1,9 +1,6 @@
 import { apiJson } from "./api/client.js";
 // UI derived from YuJunZhiXue/dsh-purge 1.1.71 (MIT). See LICENSE.
 import { h, react } from "./shared/react.js";
-import { PURGE_CSS } from "./styles/index.js";
-import { useDock, startGrantSync } from "./state/dock.js";
-import { AuthGate } from "./components/auth.js";
 import { NS, setTranslate, zh, en } from "./shared/locale.js";
 import { PurgePage } from "./components/page.js";
 // Sidebar rows are single-colour icons that follow the label colour, so the row
@@ -16,7 +13,6 @@ import { bindPresetMenu } from "./state/preset-menu.js";
 import { installLegacyVisibility } from "./state/legacy-visibility.js";
 import { installRewindDraftSync } from "./components/rewind.js";
 import { WelcomeNotice } from "./components/welcome.js";
-import { EnvAdaptSendGate } from "./components/env-gate.js";
 
 export const name = __COMMUNITY__ ? "dsh-purge-community" : "dsh-purge-panel";
 
@@ -95,23 +91,14 @@ function DetailSettings({ view } = {}) {
   return h("div", { className: "dshpp-detail-settings" }, h(NoticePage));
 }
 
+// First-run user notice. The compact layout renders it inline from NoticePage.
 export function PanelOverlays() {
-  const st = useDock();
-  const compact = useCompactNotice();
-  return h(
-    react.Fragment,
-    null,
-    h("style", null, PURGE_CSS),
-    compact
-      ? null
-      : h(WelcomeNotice, {
-          repo: __COMMUNITY__
-            ? "https://github.com/kingcharleslzy-ai/dsh-purge"
-            : undefined,
-        }),
-    h(EnvAdaptSendGate),
-    st.authOpen ? h(AuthGate, { pending: st.pending }) : null,
-  );
+  if (useCompactNotice()) return null;
+  return h(WelcomeNotice, {
+    repo: __COMMUNITY__
+      ? "https://github.com/kingcharleslzy-ai/dsh-purge"
+      : undefined,
+  });
 }
 
 export function apply(ctx) {
@@ -196,7 +183,6 @@ function installRuntime(ctx) {
       "preset menu aliases",
     ),
   );
-  ctx.effect(startGrantSync, "panel grant sync");
   // Legacy API callers can still restore a composer draft. This slot renders nothing.
   ctx.inject(["sessions", "uiWorkspace", "conversation"], (host) =>
     installRewindDraftSync(host),

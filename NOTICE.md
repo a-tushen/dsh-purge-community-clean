@@ -1,12 +1,13 @@
-# Attribution
+# Attribution and local build notice
 
-dsh-purge Community is an independently maintained fork of **dsh-purge**, original author **小杨 / YuJunZhiXue**:
-https://github.com/YuJunZhiXue/dsh-purge
+This package is a local, modified build based on **dsh-purge-community 1.8.16**, maintained by
+[kingcharleslzy-ai](https://github.com/kingcharleslzy-ai/dsh-purge), which in turn is a community
+fork of **dsh-purge** by 小杨 / YuJunZhiXue.
 
-Original copyright and MIT license remain in LICENSE. The repository preserves upstream history and source attribution. Upstream README text is retained under docs/upstream. This fork is free and not offered for paid resale; it is not endorsed by or an official release of the upstream author.
+The original MIT copyright and permission notice are retained in `LICENSE`.
 
-The native settings UI was derived from the original 1.1.71 client and subsequently separated and integrated into this community distribution. Existing third-party notices under docs/redteam-upstream-LICENSE and docs/redteam-upstream-DISCLOSURE remain applicable to their respective material.
-
-Community contributors and their contributions are recorded in [CONTRIBUTORS.md](CONTRIBUTORS.md).
-
-The test fixture `test/fixtures/agent-loop-022-native.json` contains method bodies from DeepSeek Harness `@deepseek-ai/dsh-agent-loop` 0.2.2-rc.1. Its original MIT license is preserved in `test/fixtures/agent-loop-022-LICENSE`. These methods are used only for isolated contract tests.
+This local build is not published by or endorsed by the upstream authors or community maintainer.
+It removes the redteam modules, routes, preset, skill files, and UI entries from the community
+source, and disables automatic host application, update, and missing-host reversion. No guarantee
+is made that this derivative is complete for every untested upstream feature, or that security
+scanners will classify all remaining host-modification and prompt-management code as benign.

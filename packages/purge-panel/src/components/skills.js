@@ -345,17 +345,7 @@ export function SkillsSection() {
         className: "dshpp-hint",
         style: { margin: "0 0 10px", color: "var(--dshpp-mute)", fontSize: 12 },
       },
-      "个人技能来自 $DSH_HOME/skills。演练台专用技能独立存放" +
-        (Number.isInteger(st?.dedicated_skill_count)
-          ? "（本机 " + st.dedicated_skill_count + " 个文件）"
-          : "") +
-        "，不加入个人列表。",
-      st?.dedicated_skills_error &&
-        h(
-          "span",
-          { role: "alert" },
-          "无法统计专用技能 · " + st.dedicated_skills_error,
-        ),
+      "个人技能来自 $DSH_HOME/skills。",
       h("br"),
       hostText(t, "skills.hint", hostSurfaceOf()),
     ),

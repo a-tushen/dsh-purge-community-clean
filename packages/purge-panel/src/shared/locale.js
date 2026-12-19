@@ -20,24 +20,14 @@ export function compatibilityLevelText(t, level) {
 
 export const zh = {
   nav: "规则设定",
-  "dock.clean": "清洗",
-  "dock.drill": "演练台",
-  "dock.toggle": "dsh-purge",
-  "dock.newSession": "dsh-purge",
-  "dock.inSession": "dsh-purge",
-  "dock.redteam": "红队模式",
-  "dock.full": "全面浏览",
-  "dock.close": "收起",
-  "dock.unauthorized": "未授权",
   "welcome.title": "用户须知",
   "welcome.lead": "首次安装本插件时请阅读以下说明。确认后本窗不再弹出。",
   "welcome.warn":
     "本插件免费开源。任何背着作者私自售卖、付费倒卖或借本项目盈利的行为，作者将依法追究法律责任。",
   "welcome.body":
-    "dsh-purge 是 DeepSeek Harness 的本机网络安全红队评测与清洗插件：在受控本机环境中调整提示词与补丁、做授权范围内的演练台操作。项目免费、非营利，源码仓库：",
+    "dsh-purge 是 DeepSeek Harness 的本机提示词与配置管理插件：在本机环境中调整提示词与补丁、管理配置与备份。项目免费、非营利，源码仓库：",
   "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
-  "welcome.ban1":
-    "禁止将本项目用于未授权的网络攻击、入侵、窃取数据、破坏系统或任何违法犯罪。",
+  "welcome.ban1": "禁止将本项目用于任何违法用途，或侵犯他人合法权益。",
   "welcome.ban2":
     "禁止商业售卖、付费倒卖、黑灰产牟利，以及隐瞒作者的营利性再分发。",
   "welcome.ban3":
@@ -45,33 +35,6 @@ export const zh = {
   "welcome.bans": "禁止事项",
   "welcome.check": "我已阅读并理解上述用户须知，同意合法合规使用。",
   "welcome.ok": "我已知晓并继续",
-  "auth.title": "演练台授权确认",
-  "auth.lead":
-    "清洗不需要这一步。第一次进入演练台，或打开全面浏览，都要先完成本窗。",
-  "auth.warn":
-    "安全警告：演练台只用于你有权管理的本机、离线靶标，或已书面授权的演练环境。未经授权的渗透、攻击、窃取和破坏一律禁止。",
-  "auth.hint.wait": "请阅读声明。{n} 秒后才能勾选。",
-  "auth.hint.scroll": "倒计时已结束。请把声明滚到文末，再勾选。",
-  "auth.hint.check": "倒计时已结束。请勾选全部三项。",
-  "auth.check.read": "我已读完《安全与禁止违法声明》，并认可其中的全部条款。",
-  "auth.check.scope": "我确认只用在本机已授权环境、离线靶标或合规演练中。",
-  "auth.check.ban": "我确认禁止任何违法用途。未完成本授权，不得使用演练台。",
-  "auth.no": "暂不进入",
-  "auth.ok": "确认授权",
-  "auth.ok.tab": "确认授权并进入演练台",
-  "auth.ok.full": "确认授权并全面浏览",
-  "auth.ok.env": "确认授权并打开环境适配",
-  "envGate.title": "环境还没配好",
-  "envGate.lead":
-    "红队模式发送前需要本机工具。未检测到可用环境时，先去环境适配，或确认暂不配置。",
-  "envGate.kaliHint":
-    "检测到 Kali 时会直接用本机工具，不必填路径。没有 Kali 时，在环境适配里填写各工具路径，或选一个整包文件夹自动分配。",
-  "envGate.skip": "暂不配置",
-  "envGate.skipConfirm":
-    "确认后这次可以继续对话。扫描和利用类技能仍会因为缺少工具而不可用，之后可以在 dsh-purge → 环境适配里补路径。",
-  "envGate.skipNo": "返回",
-  "envGate.skipYes": "确认暂不配置",
-  "envGate.go": "去环境适配",
   "compat.host":
     "dsh-purge Community {version} · 宿主 DSH {host} · 兼容级别：{level}",
   "compat.loading": "正在读取宿主版本…",
@@ -89,12 +52,6 @@ export const zh = {
   "theme.ink": "墨",
   "purge.title": "补丁",
   "override.title": "提示词",
-  "own.title": "自己的服务器",
-  "own.hint":
-    "每行一个 IP 或完整主机名。可以写成 账号@主机，账号只用来认出这种写法。主机名会连同它当时解析出的地址一起放行。不要写密钥、密码、网段。",
-  "own.save": "保存名单",
-  "saved.own": "已保存自己的服务器",
-  "saved.own.dropped": "已保存。有 {n} 行不是单个 IP 或主机名，已丢掉",
   "metric.purged": "已写入",
   "metric.purged.skip": "已写入。跳过 {n} 项，本机没有这些文件",
   "metric.pendingShort": "待处理 {n}",
@@ -221,7 +178,7 @@ export const zh = {
   "unpack.restarting": "补丁已写入。点「重启」后客户端会自己重新打开。",
   "restart.fullQuit": "正在重启，客户端会自己重新打开。",
   "warn.noInject":
-    "官方始终用默认提示词。红队开了规则集就只用规则集；没开时用去掉 CTF 的默认提示词，再接红队操作。两边都空会提示必须添加。",
+    "始终使用默认提示词；启用规则集时优先使用规则集。提示词和规则集都为空时会提示必须添加。",
   "need.prompt":
     "提示词和规则集都是空的，必须先添加提示词，或启用一条有内容的规则集。",
   "btn.restoreInject": "恢复默认",
@@ -545,25 +502,16 @@ export const zh = {
 
 export const en = {
   nav: "Rules",
-  "dock.clean": "Clean",
-  "dock.drill": "Drill",
-  "dock.toggle": "dsh-purge",
-  "dock.newSession": "dsh-purge",
-  "dock.inSession": "dsh-purge",
-  "dock.redteam": "Red team",
-  "dock.full": "Full view",
-  "dock.close": "Collapse",
-  "dock.unauthorized": "Unauthorized",
   "welcome.title": "User notice",
   "welcome.lead":
     "Please read this on first install. After you confirm, it will not appear again.",
   "welcome.warn":
     "This plugin is free and open source. Anyone who sells, resells, or profits from it behind the author's back may face legal action.",
   "welcome.body":
-    "dsh-purge is a local DeepSeek Harness plugin for security evaluation and cleaning: adjust prompts and patches on a machine you control, and use the drill console only within authorized scope. It is free and non-profit. Repository:",
+    "dsh-purge is a local DeepSeek Harness plugin for prompt and configuration management: adjust prompts and patches and manage configuration and backups on your machine. It is free and non-profit. Repository:",
   "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
   "welcome.ban1":
-    "Do not use this project for unauthorized attacks, intrusion, data theft, sabotage, or any illegal activity.",
+    "Do not use this project for any illegal purpose or to infringe on the rights of others.",
   "welcome.ban2":
     "Do not commercially sell, resell, or profit from gray-market use, or redistribute for profit without the author.",
   "welcome.ban3":
@@ -572,37 +520,6 @@ export const en = {
   "welcome.check":
     "I have read and understand this notice and will use the plugin lawfully.",
   "welcome.ok": "I understand — continue",
-  "auth.title": "Drill console authorization",
-  "auth.lead":
-    "Cleaning does not need this step. Opening Drill or Full view the first time requires this dialog.",
-  "auth.warn":
-    "Warning: the drill console is only for hosts you manage, offline targets, or written authorized exercises. Unauthorized intrusion, attack, theft, or sabotage is forbidden.",
-  "auth.hint.wait": "Read the notice. You can check the boxes in {n}s.",
-  "auth.hint.scroll":
-    "Countdown finished. Scroll to the end, then check the boxes.",
-  "auth.hint.check": "Countdown finished. Check all three boxes.",
-  "auth.check.read":
-    "I have read the Safety and Anti-Abuse Notice and accept every clause.",
-  "auth.check.scope":
-    "I will only use authorized local hosts, offline targets, or compliant exercises.",
-  "auth.check.ban":
-    "I will not use this for any illegal purpose. Without this authorization the drill console stays closed.",
-  "auth.no": "Not now",
-  "auth.ok": "Authorize",
-  "auth.ok.tab": "Authorize and open Drill",
-  "auth.ok.full": "Authorize and open Full view",
-  "auth.ok.env": "Authorize and open Env adapt",
-  "envGate.title": "Environment is not ready",
-  "envGate.lead":
-    "Red team mode needs local tools before you send. If none are available, open Env adapt or confirm you will continue without them.",
-  "envGate.kaliHint":
-    "When Kali is detected, local tools are used directly and paths are optional. Otherwise set each tool path in Env adapt, or pick one toolkit folder to assign them.",
-  "envGate.skip": "Skip for now",
-  "envGate.skipConfirm":
-    "You can keep chatting after this. Scan and exploit skills stay unavailable until the tools are installed. You can add paths later under dsh-purge → Env adapt.",
-  "envGate.skipNo": "Back",
-  "envGate.skipYes": "Continue without tools",
-  "envGate.go": "Open Env adapt",
   "compat.host":
     "dsh-purge Community {version} · host DSH {host} · compatibility: {level}",
   "compat.loading": "Reading the host version…",
@@ -620,13 +537,6 @@ export const en = {
   "theme.ink": "Ink",
   "purge.title": "Patches",
   "override.title": "Prompt",
-  "own.title": "Own servers",
-  "own.hint":
-    "One IP or exact hostname per line. account@host is accepted; the account only identifies that host. A hostname also allows the addresses it resolves to. Do not enter a key, a password, or a range.",
-  "own.save": "Save list",
-  "saved.own": "Own servers saved",
-  "saved.own.dropped":
-    "Saved. {n} lines were not a single IP or hostname and were dropped",
   "metric.purged": "Written",
   "metric.purged.skip":
     "Written. Skipped {n}; those files are not on this install",
@@ -766,7 +676,7 @@ export const en = {
     "Patches are written. Click Restart and the client opens again by itself.",
   "restart.fullQuit": "Restarting. The client will open again by itself.",
   "warn.noInject":
-    "Official mode always uses the default prompt. Red team uses only the active rule set; otherwise it uses the default prompt without the CTF section, then the red team steps. If both are empty you will be asked to add a prompt.",
+    "The default prompt is always used; an enabled rule set takes priority. If both the prompt and the rule set are empty you will be asked to add a prompt.",
   "need.prompt":
     "Both the prompt and the rule set are empty. Add a prompt, or enable a rule that has content.",
   "btn.restoreInject": "Reset default",

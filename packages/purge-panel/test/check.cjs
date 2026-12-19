@@ -50,9 +50,7 @@ const responses = {
     content: "Existing test prompt",
     defaultContent: "Default test prompt",
   },
-  "/dsh-purge/own-servers": { ok: true, content: "example.test" },
   "/dsh-purge/hooks-deny": { ok: true, hooksDenyBypass: false },
-  "/dsh-purge/drill-grant": { ok: true, granted: false },
 };
 const storage = {
   getItem: () => null,
@@ -170,16 +168,21 @@ const test = async () => {
     root
       .findAllByType("button")
       .find((x) => String(x.props.className || "").includes("dshpp-scan"));
+  assert(
+    !root
+      .findAllByType("button")
+      .some((x) => String(x.children.join("")).includes("演练")),
+    "the drill tab must not be rendered",
+  );
+  assert.equal(
+    btn("更多"),
+    undefined,
+    "the removed own-servers tab must not be rendered",
+  );
   assert.equal(area("提示词内容").props.value, "Existing test prompt");
   await act(async () => btn("提示词").props.onClick());
   await act(async () =>
     area("提示词内容").props.onChange({ target: { value: "UNSAVED prompt" } }),
-  );
-  await act(async () => btn("更多").props.onClick());
-  await act(async () =>
-    area("服务器名单").props.onChange({
-      target: { value: "unsaved.example.test" },
-    }),
   );
   await act(async () => btn("状态").props.onClick());
   await act(async () => {
@@ -187,7 +190,6 @@ const test = async () => {
     await new Promise((r) => setTimeout(r, 10));
   });
   assert.equal(area("提示词内容").props.value, "UNSAVED prompt");
-  assert.equal(area("服务器名单").props.value, "unsaved.example.test");
   responses["/dsh-purge/status"].plugin_version = "2.0.0";
   await act(async () => {
     scan().props.onClick();
@@ -321,23 +323,34 @@ const test = async () => {
   console.log(
     "PASS: native registry, persistent tab, loaded values, draft preservation across tabs and refresh, no implicit writes, no legacy launchers",
   );
-  // 演练台：旧版靠外层 dock 把 .rt-* 的 CSS 注入 <head>，重构时丢了 → 面板在右侧栏里
-  // 完全没样式。这条守住"CSS 必须随组件一起发出"和"容器要能撑开"。
+  // The community build keeps prompt/config management and generic backup UI only.
+  // Guard against the removed red-team vendor/UI slipping back into the bundle.
   const bundleText = fs.readFileSync(process.env.PANEL_CLIENT, "utf8");
-  assert(
-    bundleText.includes("data-dsh-purge-drill"),
-    "drill stylesheet must be attached by the panel",
-  );
-  assert(
-    bundleText.includes(".rt-dock.rt-embedded"),
-    "the drill CSS itself must ship in the bundle",
-  );
-  assert(
-    /\.dshpp-native-drill\s*\{[^}]*min-height:\s*72vh/.test(bundleText),
-    "the drill container must reserve height inside the narrow sidebar",
-  );
+  for (const removed of [
+    "data-dsh-purge-drill",
+    ".rt-dock.rt-embedded",
+    ".dshpp-native-drill",
+    ".dshpp-page-drill",
+    ".dshpp-auth-modal",
+    "dshpp-env-dialog",
+    "/redteam/api",
+    "dsh-purge-drill-auth",
+    "dsh-purge/drill-grant",
+    "演练台",
+    "红队",
+    "/dsh-purge/own-servers",
+    "ownServers",
+    "saveOwnServers",
+    "服务器名单",
+    "自己的服务器",
+    "net-scope-allow",
+  ])
+    assert(
+      !bundleText.includes(removed),
+      "removed red-team UI must not ship: " + removed,
+    );
   console.log(
-    "PASS: drill stylesheet is attached and the container reserves space in the sidebar",
+    "PASS: no red-team UI, styles, vendor code or drill endpoints ship in the bundle",
   );
 };
 test().catch((e) => {

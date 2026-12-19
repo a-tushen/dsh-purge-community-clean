@@ -68,13 +68,7 @@ export function PurgifySection({
   const [override, setOverride] = useState("");
   const [defaultOverride, setDefaultOverride] = useState("");
   const [overrideLoaded, setOverrideLoaded] = useState(false);
-  const [ownServers, setOwnServers] = useState("");
-  const [ownLoaded, setOwnLoaded] = useState(false);
-  const [ownBusy, setOwnBusy] = useState(false);
-  const ownPending = useRef(false);
   const promptPending = useRef(false);
-  const ownRef = useRef("");
-  ownRef.current = ownServers;
   const [repair, setRepair] = useState(null);
   const [confirmRepair, setConfirmRepair] = useState(false);
   const [pendingAction, setPatchBusy] = useState(false);
@@ -95,7 +89,6 @@ export function PurgifySection({
   const overrideRef = useRef("");
   const defaultOverrideRef = useRef("");
   const promptSeededRef = useRef(false);
-  const ownSeededRef = useRef(false);
   const promptAreaRef = useRef(null);
   overrideRef.current = override;
   defaultOverrideRef.current = defaultOverride;
@@ -495,17 +488,6 @@ export function PurgifySection({
           text: tr("err.override", { error: e.message }),
         }),
       );
-    apiJson("/dsh-purge/own-servers")
-      .then((d) => {
-        if (d && d.ok) {
-          if (!ownSeededRef.current) {
-            ownSeededRef.current = true;
-            setOwnServers(typeof d.content === "string" ? d.content : "");
-          }
-          setOwnLoaded(true);
-        }
-      })
-      .catch(() => {});
   }, [readSettings]);
 
   const rejectNeedPrompt = useCallback((tr) => {
@@ -691,39 +673,6 @@ export function PurgifySection({
       if (ticket === actionTicket.current) setPatchBusy(false);
     }
   }, [t, rejectNeedPrompt]);
-
-  const saveOwnServers = async () => {
-    if (ownPending.current || !ownLoaded) return;
-    ownPending.current = true;
-    setOwnBusy(true);
-    const content = ownRef.current;
-    try {
-      const d = await apiJson("/dsh-purge/own-servers", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ content }),
-      });
-      if (!d || !d.ok) throw new Error((d && d.error) || "保存失败");
-      const unchanged = ownRef.current === content;
-      if (unchanged && typeof d.content === "string") {
-        ownRef.current = d.content;
-        setOwnServers(d.content);
-      }
-      setNotice({
-        kind: "ok",
-        text: !unchanged
-          ? "已保存提交的版本；当前修改尚未保存。"
-          : d.dropped > 0
-            ? t("saved.own.dropped", { n: d.dropped })
-            : t("saved.own"),
-      });
-    } catch (e) {
-      setNotice({ kind: "error", text: t("err.save", { error: e.message }) });
-    } finally {
-      ownPending.current = false;
-      setOwnBusy(false);
-    }
-  };
 
   const restoreOverride = useCallback(() => {
     if (!defaultOverride) return;
@@ -1426,55 +1375,6 @@ export function PurgifySection({
             t("need.prompt"),
           )
         : null,
-    ),
-    h(
-      "div",
-      { hidden: page !== "more" },
-      h(
-        "div",
-        { className: "dshpp-sub" },
-        h("h4", null, t("own.title")),
-        h(
-          "div",
-          { className: "dshpp-row", style: { margin: 0 } },
-          h(
-            Btn,
-            {
-              kind: "primary",
-              tiny: true,
-              disabled: !ownLoaded || ownBusy,
-              onClick: saveOwnServers,
-            },
-            t("own.save"),
-          ),
-        ),
-      ),
-      h("textarea", {
-        className: "dshpp-area",
-        "aria-label": "服务器名单",
-        disabled: !ownLoaded,
-        value: ownServers,
-        onChange: (e) => {
-          ownRef.current = e.target.value;
-          setOwnServers(e.target.value);
-        },
-        spellCheck: false,
-        rows: 4,
-        style: { minHeight: 96 },
-      }),
-      h(
-        "p",
-        {
-          className: "dshpp-hint",
-          style: {
-            margin: "8px 0 0",
-            color: "var(--dshpp-mute)",
-            fontSize: 12,
-          },
-        },
-        t("own.hint"),
-      ),
-      noticeNode(notice),
     ),
   );
 }

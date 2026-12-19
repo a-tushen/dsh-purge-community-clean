@@ -1,5 +1,5 @@
 // Run CHROME_BIN=<Chrome executable> node test/panel-dialog-browser.mjs.
-// Use a disposable profile and the real panel components. No DSH is started.
+// Use a disposable profile and the real preset-menu fixture. No DSH is started.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -14,13 +14,7 @@ try {
   buildSync({
     stdin: {
       contents: `
-        import React from "react";
         import {checkPresetMenu} from "./test/preset-menu.fixture.js";
-        import {createRoot} from "react-dom/client";
-        import {flushSync} from "react-dom";
-        import {EnvironmentDialog} from "./src/components/env-gate.js";
-        const slot = document.querySelector("#slot");
-        const root = createRoot(slot);
         const roster = document.createElement("ul");
         document.body.append(roster);
         function card(id, title, pressed = false, broken = false) {
@@ -56,25 +50,6 @@ try {
           throw Error("removing current child did not restore both historical cards");
         }
         roster.remove();
-        const settings = document.createElement("dialog");
-        document.body.append(settings);
-        settings.showModal();
-        let closed = false;
-        flushSync(() => root.render(React.createElement(EnvironmentDialog, {
-          title: "Environment", onDismiss: () => { closed = true; },
-        }, React.createElement("button", null, "Dismiss"))));
-        const modal = slot.querySelector("dialog");
-        const box = modal.getBoundingClientRect();
-        if (!modal.matches(":modal") || Math.abs(box.x + box.width / 2 - innerWidth / 2) > 2 ||
-            Math.abs(box.y + box.height / 2 - innerHeight / 2) > 2 ||
-            !modal.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2))) {
-          throw Error("environment dialog obscured by settings or outside viewport center");
-        }
-        modal.dispatchEvent(new Event("cancel", { cancelable: true }));
-        if (!closed) throw Error("environment dialog did not receive cancel");
-        flushSync(() => root.render(null));
-        if (!settings.matches(":modal")) throw Error("underlying settings unexpectedly closed");
-        settings.close();
         checkPresetMenu(document).then(() => {document.querySelector("output").textContent="passed";},
           err => {document.querySelector("output").textContent=err.message;});
       `,
@@ -88,10 +63,7 @@ try {
     html,
     `<!doctype html><meta charset="utf-8"><style>
     ${fs.readFileSync(new URL("../src/styles/base.css", import.meta.url), "utf8")}
-    main{height:500px;overflow:auto}section{height:1200px;padding:300px 0 0 460px}
-    #slot{width:max-content;will-change:transform}
-    </style><main><section><div id="slot"></div></section></main>
-    <output>pending</output><script src="fixture.js"></script>`,
+    </style><output>pending</output><script src="fixture.js"></script>`,
   );
   const dom = execFileSync(
     process.env.CHROME_BIN || "google-chrome",
@@ -108,7 +80,7 @@ try {
     { encoding: "utf8", timeout: 30000 },
   );
   assert.match(dom, /<output>passed<\/output>/);
-  console.log("PASS: preset menu and modal environment dialog");
+  console.log("PASS: preset menu historical-alias handling");
 } finally {
   fs.rmSync(root, {
     recursive: true,

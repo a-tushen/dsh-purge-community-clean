@@ -49,10 +49,6 @@ for (const prefix of ["/", "/app/fn-deepseek-harness/"]) {
     "https://host.test:58983" + prefix + "dsh-purge/status",
   );
   assert.equal(
-    apiUrl("/redteam/api", { href, moduleUrl }),
-    "https://host.test:58983" + prefix + "redteam/api",
-  );
-  assert.equal(
     apiUrl("/", { href, moduleUrl }),
     "https://host.test:58983" + prefix,
   );

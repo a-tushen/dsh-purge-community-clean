@@ -60,9 +60,7 @@ const responses = {
     content: "Existing test prompt",
     defaultContent: "Default test prompt",
   },
-  "/dsh-purge/own-servers": { ok: true, content: "example.test" },
   "/dsh-purge/hooks-deny": { ok: true, hooksDenyBypass: false },
-  "/dsh-purge/drill-grant": { ok: true, granted: false },
   "/dsh-purge/boost": { ok: true, enabled: true },
   "/dsh-purge/selfcheck": {
     ok: true,
