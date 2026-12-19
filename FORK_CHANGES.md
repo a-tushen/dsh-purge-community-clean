@@ -51,7 +51,7 @@
 - `package.json`：
   - `version` 从 `1.8.16` 升为 `1.8.16-clean.2`，描述改为本地裁剪插件。
   - `exports` 删除 `./redteam`、`./redteam/store`、`./redteam/ui`、`./redteam/tools`。
-  - `files` 收敛为 `lib`、`bin`、`presets`、`client.js`、`cordis.patch.yml`、`locale`、`icon.png`、`README.md`、`LICENSE`、`NOTICE.md`；不再打包文档、测试/脚本、演练技能、`NOTICE/CONTRIBUTORS/AGENTS` 等上游开发材料。
+  - `files` 收敛为 `lib`、`bin`、`presets`、`client.js`、`cordis.patch.yml`、`locale`、`icon.png`、`README.md`、`LICENSE`、`NOTICE.md`；不再打包其余文档、测试/脚本和演练技能，`CONTRIBUTORS.md`、`AGENTS.md` 等上游开发材料不进入发行包（`NOTICE.md` 仍保留以载明署名）。
   - 删除上游 `scripts`（测试、构建、发布）、`install` 下载地址、`repository/homepage/bugs`、`publishConfig`、`peerDependencies`、`devDependencies` 等发布/开发元数据；运行时依赖仍只有 `yaml@2.9.1`，Node 要求仍为 `>=18`，DSH 兼容矩阵保留（含 `0.3.0-rc.4: compatible`）。
 - `cordis.patch.yml`：删除 5 个旧独立 redteam 包的禁用行，以及 `dsh-purge-redteam`、`dsh-purge-redteam-store`、`dsh-purge-redteam-ui` 三条插入行；保留主插件与通用预设插件两条。原有的 `autoApplyOnStart: false`、`autoUpdateOnStart: false`、`autoRevertOnMissing: false` 保留，并新增 `autoCheckUpdates: false`，明确不随安装自动应用、检查更新、安装更新或回退。
 
